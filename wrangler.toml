@@ -1,6 +1,6 @@
 # Cloudflare Pages. Build command: npm run build, output directory: dist.
 # Set BACKEND_URL in the Pages project (Settings -> Variables and Secrets);
 # functions/ proxies /api and /v1 to it at runtime.
-name = "sumorouter-fe"
+name = "kalirouter-fe"
 pages_build_output_dir = "dist"
 compatibility_date = "2026-12-01"

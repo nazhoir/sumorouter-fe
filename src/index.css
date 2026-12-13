@@ -1,36 +1,6 @@
-@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";
-@import "@cloudflare/kumo/styles/tailwind";
 @import "tailwindcss";
+@import "@cloudflare/kumo/styles/tailwind";
+@import "./styles/fonts.css";
+@import "./styles/theme.css";
 
-@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
-
-html,
-body,
-#root {
-  min-height: 100%;
-}
-
-body {
-  @apply bg-kumo-recessed text-kumo-default antialiased;
-}
-
-/* Markdown output in the playground. */
-.md {
-  @apply space-y-4 text-[15px] leading-7 break-words text-kumo-default;
-}
-.md h1, .md h2, .md h3, .md h4 {
-  @apply font-semibold text-kumo-strong;
-}
-.md h1 { @apply text-lg; }
-.md h2 { @apply text-base; }
-.md ul { @apply list-disc space-y-1 pl-5; }
-.md ol { @apply list-decimal space-y-1 pl-5; }
-.md a { @apply text-kumo-link underline underline-offset-2; }
-.md blockquote { @apply border-l-2 border-kumo-line pl-3 text-kumo-subtle; }
-.md hr { @apply border-kumo-hairline; }
-.md :not(pre) > code {
-  @apply rounded bg-kumo-tint px-1 py-0.5 font-mono text-[0.85em] text-kumo-strong;
-}
-.md table { @apply w-full border-collapse text-left text-xs; }
-.md th, .md td { @apply border border-kumo-hairline px-2 py-1; }
-.md th { @apply bg-kumo-tint font-semibold; }
+@source "../node_modules/@cloudflare/kumo/dist/**/*.{js,jsx,ts,tsx}";

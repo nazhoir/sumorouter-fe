@@ -134,18 +134,39 @@ function PageLoader() {
 
 export function AuthLayout() {
   return (
-    <div className="flex min-h-dvh flex-col bg-kumo-recessed">
-      <header className="flex h-[58px] items-center justify-end gap-1 px-4">
-        <LanguageMenu />
-        <ThemeToggle />
-      </header>
-      <main className="flex w-full flex-1 items-start justify-center px-4 pt-4 pb-16 sm:items-center sm:pt-0">
-        <div className="w-full max-w-sm">
-          <Suspense fallback={<PageLoader />}>
-            <Outlet />
-          </Suspense>
+    <div className="grid min-h-dvh bg-kumo-recessed lg:grid-cols-[1.05fr_1fr]">
+      {/* Left panel: the river at dusk, like the KaliRouter sign-in page. */}
+      <aside className="relative hidden overflow-hidden bg-kumo-deep p-12 text-kumo-on-deep lg:flex lg:flex-col lg:justify-between">
+        <div className="latar-kontur-terang absolute inset-0" aria-hidden />
+        <div className="relative">
+          <span className="[&_span:last-child]:text-kumo-on-deep">
+            <Logo />
+          </span>
         </div>
-      </main>
+        <div className="relative max-w-md space-y-5">
+          <p className="font-display text-[2.1rem] leading-[1.15] text-kumo-on-deep">
+            Satu kunci untuk <em className="text-kumo-accent-on-deep">semua model</em>, satu tagihan yang mudah dibaca.
+          </p>
+          <p className="text-sm text-kumo-on-deep/60">API yang kompatibel dengan OpenAI, Anthropic dan setiap alat favoritmu.</p>
+        </div>
+        <div className="relative flex items-center gap-2 text-xs text-kumo-on-deep/50">
+          <span className="size-2 rounded-full bg-kumo-water-on-deep" aria-hidden />
+          Sungai mengalir ke banyak muara
+        </div>
+      </aside>
+      <div className="flex min-h-dvh flex-col">
+        <header className="flex h-[58px] items-center justify-end gap-1 px-4">
+          <LanguageMenu />
+          <ThemeToggle />
+        </header>
+        <main className="flex w-full flex-1 items-start justify-center px-4 pt-4 pb-16 sm:items-center sm:pt-0">
+          <div className="w-full max-w-sm">
+            <Suspense fallback={<PageLoader />}>
+              <Outlet />
+            </Suspense>
+          </div>
+        </main>
+      </div>
     </div>
   )
 }
@@ -235,7 +256,7 @@ function AppHeader() {
 
   return (
     // 58px + kumo-line border match Kumo's Sidebar.Header so the two bars line up.
-    <header className="sticky top-0 z-10 flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line bg-kumo-base px-4">
+    <header className="sticky top-0 z-10 flex h-[58px] shrink-0 items-center gap-2 border-b border-kumo-line bg-kertas/85 px-4 backdrop-blur-md">
       {isMobile && (
         <Button variant="ghost" shape="square" size="sm" icon={<ListIcon />} aria-label={t('nav.openMenu')} onClick={toggleSidebar} />
       )}
@@ -248,7 +269,14 @@ function AppHeader() {
         </Breadcrumbs>
       )}
       <div className="ml-auto flex items-center gap-1">
-        <LinkButton href="/billing" variant="outline" size="sm" icon={<WalletIcon />} title={t('header.balance')} className="mr-1">
+        <LinkButton
+          href="/billing"
+          variant="outline"
+          size="sm"
+          icon={<WalletIcon />}
+          title={t('header.balance')}
+          className="mr-1 rounded-full border-kali-dalam/25 bg-kumo-base font-semibold"
+        >
           <span className="font-mono">{formatBalance(me?.balance_nano ?? 0)}</span>
         </LinkButton>
         <LanguageMenu />
@@ -282,7 +310,7 @@ export function AppLayout() {
     <div className="flex h-screen flex-col bg-kumo-recessed">
     <Announcements />
     <Sidebar.Provider defaultOpen contained className="min-h-0 flex-1 overflow-hidden bg-kumo-recessed">
-      <Sidebar>
+      <Sidebar className="[--sidebar-bg:var(--kertas-2)]">
         <Sidebar.Header>
           <SidebarBrand />
         </Sidebar.Header>
@@ -290,7 +318,7 @@ export function AppLayout() {
           {groups.map((g) => (
             <Fragment key={g.label}>
               <Sidebar.Group>
-                <Sidebar.GroupLabel>{t(g.label)}</Sidebar.GroupLabel>
+                <Sidebar.GroupLabel><span className="font-mono text-[11px] uppercase tracking-[0.16em]">{t(g.label)}</span></Sidebar.GroupLabel>
                 <Sidebar.Menu>
                   {g.items.map((item) =>
                     item.children ? (
@@ -338,10 +366,10 @@ export function AppLayout() {
       </Sidebar>
 
       <CloseMobileSidebarOnNavigate />
-      <div key={`${billing?.currency ?? ''}:${billing?.epoch ?? 0}`} ref={scroller} className="flex min-w-0 flex-1 flex-col overflow-y-auto">
+      <div key={`${billing?.currency ?? ''}:${billing?.epoch ?? 0}`} ref={scroller} className="latar-kontur flex min-w-0 flex-1 flex-col overflow-y-auto bg-kumo-recessed [background-attachment:local]">
         <AppHeader />
         {/* The playground fills the whole content area, edge to edge. */}
-        <main className={`mx-auto w-full flex-1 ${pathname === '/playground' ? '' : 'max-w-6xl px-4 py-8 sm:px-6'}`}>
+        <main className={`mx-auto w-full flex-1 ${pathname === '/playground' ? '' : 'max-w-6xl px-4 py-8 sm:px-6 lg:py-10'}`}>
           <Suspense fallback={<PageLoader />}>
             <Outlet />
           </Suspense>

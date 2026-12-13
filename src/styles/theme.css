@@ -1,0 +1,424 @@
+/*
+  KaliRouter palette, carried over from the marketing site (D:/project/01/kalirouter).
+
+  kertas  — warm cream, the page
+  tinta    — near-black teal ink
+  kali     — deep river teal, the primary colour
+  arus     — light teal, the water accent
+  kunyit   — turmeric yellow, the action colour
+  bata     — brick orange, warnings
+  lumut    — moss green, ok states
+
+  The colours live in one place here and are then mapped onto every Kumo token
+  used by the component library, so Button, LayerCard, Sidebar, Dialog, Tabs,
+  Table, Input and the rest are recoloured at once instead of page by page.
+
+  Kumo ships its palette in `light-dark()` calls inside @layer base, and this
+  file is imported before it, so overrides must sit in `@layer base` too (layer
+  beats style order) and also define `color-scheme: dark` for `data-mode="dark"`
+  — otherwise every `light-dark()` in Kumo keeps resolving to its light value.
+*/
+
+:root {
+  --radius: 1rem;
+
+  --kertas: #f4eee1;
+  --kertas-2: #ece4d2;
+  --tinta: #10282c;
+  --kali: #0e5b66;
+  --kali-dalam: #0b2e34;
+  --arus: #6fc2c6;
+  --kunyit: #e39b2e;
+  --bata: #c2502c;
+  --lumut: #5c7c3a;
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-ui: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-code: "JetBrains Mono Variable", ui-monospace, SFMono-Regular, monospace;
+
+  /* Semantic slots, light. */
+  --kumo-page: var(--kertas);
+  --kumo-surface: #fbf8f1;
+  --kumo-sunken: #ece4d2;
+  --kumo-soft: #e9e1d0;
+  --kumo-ink: var(--tinta);
+  --kumo-ink-soft: #56676a;
+  --kumo-ink-faint: #8d948c;
+  --kumo-line: #d9cdb5;
+  --kumo-hairline: #e7ddc9;
+  --kumo-primary: var(--kali);
+  --kumo-primary-strong: var(--kali-dalam);
+  --kumo-danger: var(--bata);
+  --kumo-success: #4a6b2a;
+  --kumo-warning: #a2691a;
+  --kumo-shadow: var(--kali-dalam);
+
+  /* Panels that are deep teal in both themes (sign-in aside, balance card).
+     `--kali-dalam` flips to cream in dark mode because it doubles as a text
+     colour, so these keep their own pair. */
+  --kumo-deep: #0b2e34;
+  --kumo-on-deep: #f4eee1;
+  --kumo-accent-on-deep: #e39b2e;
+  --kumo-water-on-deep: #6fc2c6;
+}
+
+[data-mode="dark"] {
+  color-scheme: dark;
+
+  --kertas: #0c2024;
+  --kertas-2: #142d33;
+  --tinta: #e9e2d3;
+  --kali: #6cc0c5;
+  --kali-dalam: #ede6d7;
+  --bata: #e57a55;
+  --lumut: #9cbf6b;
+
+  --kumo-page: #0c2024;
+  --kumo-surface: #11282d;
+  --kumo-sunken: #142d33;
+  --kumo-soft: #18343a;
+  --kumo-ink: #e9e2d3;
+  --kumo-ink-soft: #a3b8b6;
+  --kumo-ink-faint: #6f8684;
+  --kumo-line: #27474e;
+  --kumo-hairline: #1f3a40;
+  --kumo-primary: #6cc0c5;
+  --kumo-primary-strong: #f4eee1;
+  --kumo-danger: #e57a55;
+  --kumo-success: #9cbf6b;
+  --kumo-warning: #e8b45c;
+  --kumo-shadow: #4fa6ab;
+
+  /* Deep panels stay deep in both themes. */
+  --kumo-deep: #0a2a30;
+  --kumo-on-deep: #e9e2d3;
+  --kumo-accent-on-deep: #e39b2e;
+  --kumo-water-on-deep: #6fc2c6;
+}
+
+@theme inline {
+  --font-sans: var(--font-ui);
+  --font-mono: var(--font-code);
+
+  --color-kertas: var(--kertas);
+  --color-kertas-2: var(--kertas-2);
+  --color-tinta: var(--tinta);
+  --color-kali: var(--kali);
+  --color-kali-dalam: var(--kali-dalam);
+  --color-arus: var(--arus);
+  --color-kunyit: var(--kunyit);
+  --color-bata: var(--bata);
+  --color-lumut: var(--lumut);
+  --color-kumo-deep: var(--kumo-deep);
+  --color-kumo-on-deep: var(--kumo-on-deep);
+  --color-kumo-accent-on-deep: var(--kumo-accent-on-deep);
+  --color-kumo-water-on-deep: var(--kumo-water-on-deep);
+
+  /* Rounded, paper-like corners in place of Kumo's small ones. */
+  --radius-xs: 0.25rem;
+  --radius-sm: calc(var(--radius) - 6px);
+  --radius-md: calc(var(--radius) - 4px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 10px);
+
+  --animate-naik: naik 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@custom-variant dark (&:where([data-mode="dark"], [data-mode="dark"] *));
+
+@keyframes naik {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ── Kumo tokens → KaliRouter palette ──────────────────────────────────────
+   Kumo declares its tokens twice: once through `@theme` (emitted into
+   `@layer theme`) and again as static variables in `@layer base`. `base` wins
+   the cascade over `theme`, so the overrides below live in `base` too and
+   repeat Kumo's own selectors.                                                  */
+
+@layer base {
+  :root,
+  [data-theme="kumo"] {
+    /* Text colours — Tailwind's `text-kumo-*` namespace. */
+    --text-color-kumo-default: var(--kumo-ink);
+    --text-color-kumo-strong: var(--kumo-primary-strong);
+    --text-color-kumo-subtle: var(--kumo-ink-soft);
+    --text-color-kumo-inactive: #a8a08d;
+    --text-color-kumo-placeholder: var(--kumo-ink-faint);
+    --text-color-kumo-inverse: #f8f3e8;
+    --text-color-kumo-brand: var(--kumo-primary-strong);
+    --text-color-kumo-link: var(--kumo-primary);
+    --text-color-kumo-info: var(--kumo-primary);
+    --text-color-kumo-success: var(--kumo-success);
+    --text-color-kumo-danger: var(--kumo-danger);
+    --text-color-kumo-warning: var(--kumo-warning);
+    --text-color-kumo-badge-orange-subtle: #7a4b06;
+    --text-color-kumo-badge-teal-subtle: var(--kumo-primary-strong);
+    --text-color-kumo-badge-neutral-subtle: var(--kumo-ink-soft);
+    --text-color-kumo-badge-inverted: #f8f3e8;
+
+    /* Surfaces — Tailwind's `bg-`/`ring-`/`border-kumo-*` namespace. */
+    --color-kumo-canvas: var(--kumo-page);
+    --color-kumo-elevated: var(--kumo-sunken);
+    --color-kumo-recessed: var(--kumo-page);
+    --color-kumo-base: var(--kumo-surface);
+    --color-kumo-tint: var(--kumo-soft);
+    --color-kumo-contrast: var(--kumo-primary-strong);
+    --color-kumo-overlay: var(--kumo-surface);
+    --color-kumo-control: var(--kumo-surface);
+    --color-kumo-interact: var(--kumo-line);
+    --color-kumo-fill: var(--kumo-hairline);
+    --color-kumo-fill-hover: var(--kumo-soft);
+    --color-kumo-brand: var(--kumo-primary);
+    --color-kumo-brand-hover: var(--kumo-primary-strong);
+    --color-kumo-line: var(--kumo-line);
+    --color-kumo-hairline: var(--kumo-hairline);
+    --color-kumo-focus: var(--kumo-primary);
+    --color-kumo-shadow-edge: color-mix(in srgb, var(--kumo-shadow) 22%, transparent);
+    --color-kumo-shadow-drop: color-mix(in srgb, var(--kumo-shadow) 10%, transparent);
+    --color-kumo-arrow-edge: var(--kumo-line);
+    --color-kumo-arrow-stroke: transparent;
+    --color-kumo-info-tint: color-mix(in srgb, var(--kumo-primary) 10%, var(--kumo-surface));
+    --color-kumo-info: var(--kumo-primary);
+    --color-kumo-warning-tint: color-mix(in srgb, var(--kunyit) 22%, var(--kumo-surface));
+    --color-kumo-warning: var(--kunyit);
+    --color-kumo-danger-tint: color-mix(in srgb, var(--kumo-danger) 12%, var(--kumo-surface));
+    --color-kumo-danger: var(--kumo-danger);
+    --color-kumo-success-tint: color-mix(in srgb, var(--kumo-success) 14%, var(--kumo-surface));
+    --color-kumo-success: var(--kumo-success);
+    --color-kumo-banner-info: color-mix(in srgb, var(--kumo-primary) 7%, var(--kumo-surface));
+    --color-kumo-banner-warning: color-mix(in srgb, var(--kunyit) 20%, var(--kumo-surface));
+    --color-kumo-badge-red: var(--kumo-danger);
+    --color-kumo-badge-green: var(--kumo-success);
+    --color-kumo-badge-orange: var(--kunyit);
+    --color-kumo-badge-purple: var(--kumo-primary);
+    --color-kumo-badge-teal: var(--kumo-primary);
+    --color-kumo-badge-blue: var(--kumo-primary);
+    --color-kumo-badge-neutral: var(--kumo-ink-soft);
+    --color-kumo-badge-inverted: var(--kumo-primary-strong);
+
+    /* Kumo's sidebar reads its own pair. */
+    --sidebar-bg: var(--kumo-surface);
+    --sidebar-active-bg: color-mix(in srgb, var(--kumo-primary) 12%, var(--kumo-surface));
+  }
+
+  /* Repaint every Kumo token from the dark slots. `color-scheme: dark` above
+     flips the library's own `light-dark()` calls (badges, banners, borders). */
+  :root[data-mode="dark"],
+  [data-mode="dark"]:not([data-theme]),
+  [data-mode="dark"] [data-theme="kumo"],
+  [data-theme="kumo"][data-mode="dark"],
+  [data-theme="kumo"] [data-mode="dark"] {
+    --text-color-kumo-default: var(--kumo-ink);
+    --text-color-kumo-strong: var(--kumo-ink);
+    --text-color-kumo-subtle: var(--kumo-ink-soft);
+    --text-color-kumo-inactive: #5d7573;
+    --text-color-kumo-placeholder: var(--kumo-ink-faint);
+    --text-color-kumo-brand: var(--kumo-ink);
+    --text-color-kumo-link: var(--kumo-primary);
+    --text-color-kumo-info: var(--kumo-primary);
+    --text-color-kumo-success: var(--kumo-success);
+    --text-color-kumo-danger: var(--kumo-danger);
+    --text-color-kumo-warning: var(--kumo-warning);
+    --text-color-kumo-badge-orange-subtle: #f3c98b;
+    --text-color-kumo-badge-teal-subtle: #bfe6e6;
+
+    --color-kumo-canvas: var(--kumo-page);
+    --color-kumo-elevated: var(--kumo-sunken);
+    --color-kumo-recessed: var(--kumo-page);
+    --color-kumo-base: var(--kumo-surface);
+    --color-kumo-tint: var(--kumo-soft);
+    --color-kumo-contrast: var(--kumo-ink);
+    --color-kumo-overlay: var(--kumo-surface);
+    --color-kumo-control: var(--kumo-sunken);
+    --color-kumo-interact: var(--kumo-line);
+    --color-kumo-fill: var(--kumo-hairline);
+    --color-kumo-fill-hover: var(--kumo-soft);
+    --color-kumo-brand: var(--kumo-primary);
+    --color-kumo-line: var(--kumo-line);
+    --color-kumo-hairline: var(--kumo-hairline);
+    --color-kumo-focus: var(--kumo-primary);
+    --color-kumo-danger: var(--kumo-danger);
+    --color-kumo-success: var(--kumo-success);
+    --color-kumo-warning: var(--kumo-warning);
+
+    --sidebar-bg: var(--kumo-sunken);
+    --sidebar-active-bg: #1a3a41;
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+
+  body {
+    background: var(--kumo-page);
+    color: var(--kumo-ink);
+    font-family: var(--font-ui);
+    font-feature-settings: "ss01", "cv11";
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Fraunces for headings: the same display voice as the KaliRouter site. */
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  ::selection {
+    background: var(--kunyit);
+    color: #0b2e34;
+  }
+
+  /* Paper grain, wide screens only so phones stay smooth while scrolling. */
+  body::before {
+    display: none;
+    content: "";
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 60;
+    opacity: 0.35;
+    mix-blend-mode: multiply;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .38 0 0 0 0 .25 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  @media (min-width: 768px) {
+    body::before {
+      display: block;
+    }
+  }
+  [data-mode="dark"] body::before {
+    mix-blend-mode: screen;
+    opacity: 0.18;
+  }
+}
+
+/* ── Kumo component polish ───────────────────────────────────────────── */
+
+@layer components {
+  /* Sidebar items mirror the site's nav pills: quiet until hovered, and the
+     active page gets a turmeric marker plus the ink-teal text. */
+  [data-sidebar="menu-button"] {
+    border-radius: 0.8rem;
+    transition: background-color 120ms ease, color 120ms ease, box-shadow 120ms ease;
+  }
+  [data-sidebar="menu-button"]:hover {
+    background: color-mix(in srgb, var(--kumo-primary) 7%, var(--kumo-surface));
+  }
+  [data-sidebar="menu-button"][data-active] {
+    background: color-mix(in srgb, var(--kumo-primary) 13%, var(--kumo-surface));
+    color: var(--kumo-primary-strong);
+    font-weight: 600;
+    box-shadow: inset 3px 0 0 0 var(--kunyit);
+  }
+  [data-sidebar="menu-button"] svg {
+    opacity: 0.62;
+  }
+  [data-sidebar="menu-button"][data-active] svg {
+    opacity: 1;
+    color: var(--kumo-primary);
+  }
+  [data-mode="dark"] [data-sidebar="menu-button"][data-active] {
+    color: var(--kumo-dark-ink);
+  }
+
+  /* Tab pills take the rounded "sunken strip" treatment. */
+  [data-kumo-component="Tabs"] [data-kumo-part="tab"] {
+    border-radius: 999px;
+  }
+
+  /* Cards get a soft paper edge instead of a flat hairline. */
+  [data-kumo-component="Button"] {
+    border-radius: 0.8rem;
+  }
+
+  /* Dialog frames sit like a stamped sheet of paper. */
+  [data-kumo-component="Dialog"] {
+    box-shadow: 6px 6px 0 0 color-mix(in srgb, var(--kumo-shadow) 16%, transparent);
+  }
+
+  /* Table headers in the site's mono-caps voice. */
+  th {
+    font-family: var(--font-code);
+    letter-spacing: 0.04em;
+  }
+
+  /* A neutral "secondary" banner is tinted river-teal instead of plain grey. */
+  .bg-kumo-contrast\/5.bg-kumo-contrast\/5 {
+    background-color: color-mix(in srgb, var(--kumo-primary) 6%, var(--kumo-surface));
+  }
+}
+
+/* ── utility classes ported from the KaliRouter site ─────────────────── */
+
+@layer components {
+  /* Hard offset shadow, like a stamped card. */
+  .bayang-cap {
+    box-shadow: 4px 4px 0 0 var(--kumo-shadow);
+  }
+  .bayang-cap-kunyit {
+    box-shadow: 4px 4px 0 0 var(--kunyit);
+  }
+  .garis-tepi {
+    border: 1.5px solid var(--kumo-shadow);
+  }
+  .angka {
+    font-variant-numeric: tabular-nums;
+  }
+  .skrol-tipis::-webkit-scrollbar {
+    height: 6px;
+    width: 6px;
+  }
+  .skrol-tipis::-webkit-scrollbar-thumb {
+    background: var(--kumo-line);
+    border-radius: 99px;
+  }
+
+  /* Contour lines, used behind page headers and the sign-in screen. */
+  .latar-kontur {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 20c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12M0 52c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12' fill='none' stroke='%230e5b66' stroke-opacity='.09' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+  [data-mode="dark"] .latar-kontur {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 20c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12M0 52c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12' fill='none' stroke='%236fc2c6' stroke-opacity='.1' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+  .latar-kontur-terang {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 20c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12M0 52c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12' fill='none' stroke='%236fc2c6' stroke-opacity='.16' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+}
+
+/* Markdown output in the playground. */
+.md {
+  @apply space-y-4 text-[15px] leading-7 break-words text-kumo-default;
+}
+.md h1, .md h2, .md h3, .md h4 {
+  @apply font-semibold text-kumo-strong;
+}
+.md h1 { @apply text-lg; }
+.md h2 { @apply text-base; }
+.md ul { @apply list-disc space-y-1 pl-5; }
+.md ol { @apply list-decimal space-y-1 pl-5; }
+.md a { @apply text-kumo-link underline underline-offset-2; }
+.md blockquote { @apply border-l-2 border-kumo-line pl-3 text-kumo-subtle; }
+.md hr { @apply border-kumo-hairline; }
+.md :not(pre) > code {
+  @apply rounded bg-kumo-tint px-1 py-0.5 font-mono text-[0.85em] text-kumo-strong;
+}
+.md table { @apply w-full border-collapse text-left text-xs; }
+.md th, .md td { @apply border border-kumo-hairline px-2 py-1; }
+.md th { @apply bg-kumo-tint font-semibold; }

@@ -188,13 +188,13 @@ function Detail({ log, rate }: { log: AnyDetail; rate?: number }) {
             )}
             {(cost?.free_tokens ?? 0) > 0 && (
               <Row label={t('req.freeTokens')}>
-                <span className="font-mono text-xs text-emerald-600 dark:text-emerald-400">{formatNumber(cost?.free_tokens ?? 0)}</span>
+                <span className="font-mono text-xs text-lumut">{formatNumber(cost?.free_tokens ?? 0)}</span>
               </Row>
             )}
             <Row label={t('req.costTotal')}>
               {usd(log.cost_nano)}
-              {cost?.offpeak && <span className="ml-1.5 rounded-full bg-indigo-500/10 px-1.5 py-px text-[11px] font-medium text-indigo-600 dark:text-indigo-300">{t('peak.offpeakRate')}</span>}
-              {cost?.user_discount && <span className="ml-1.5 rounded-full bg-emerald-500/10 px-1.5 py-px text-[11px] font-medium text-emerald-600 dark:text-emerald-300">{t('udisc.badge')}</span>}
+              {cost?.offpeak && <span className="ml-1.5 rounded-full bg-arus/15 px-1.5 py-px text-[11px] font-medium text-kali">{t('peak.offpeakRate')}</span>}
+              {cost?.user_discount && <span className="ml-1.5 rounded-full bg-lumut/12 px-1.5 py-px text-[11px] font-medium text-lumut">{t('udisc.badge')}</span>}
             </Row>
           </>
         )}

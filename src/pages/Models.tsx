@@ -80,7 +80,7 @@ function YourDiscountTag({ pct }: { pct: number }) {
   return (
     <span
       title={t('models.yourDiscount')}
-      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-emerald-500/10 px-1.5 py-px font-sans text-[10px] font-semibold text-emerald-700 dark:text-emerald-300"
+      className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-lumut/12 px-1.5 py-px font-sans text-[10px] font-semibold text-lumut"
     >
       <SealPercentIcon weight="fill" size={10} />
       −{formatNumber(pct)}%
@@ -92,7 +92,7 @@ function YourDiscountTag({ pct }: { pct: number }) {
 export function FreeBadge() {
   const { t } = useI18n()
   return (
-    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-linear-to-r from-emerald-500 to-teal-500 px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm shadow-emerald-500/30">
+    <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-linear-to-r from-kali to-lumut px-2 py-0.5 text-[11px] font-bold tracking-wide text-white uppercase shadow-sm shadow-kali/30">
       <SparkleIcon weight="fill" size={12} />
       {t('models.free')}
     </span>
@@ -162,7 +162,7 @@ const priceNow = (m: PublicModel, field: DiscountField) => {
 /** A price (peak and off-peak when they differ, with the discount label), or a green "Free". */
 function Price({ m, field, align }: { m: PublicModel; field: DiscountField; align?: 'left' | 'right' }) {
   const { t } = useI18n()
-  if (m.is_free) return <span className="font-sans font-semibold text-emerald-600 dark:text-emerald-400">{t('models.freePrice')}</span>
+  if (m.is_free) return <span className="font-sans font-semibold text-lumut">{t('models.freePrice')}</span>
   const p = prices(m, field)
   const mine = userPct(m, field)
   // The user's own discount replaces the public promo label: it is what they pay.
@@ -220,7 +220,7 @@ function ModelCard({ m }: { m: PublicModel }) {
   // (a container query, since in the 3-column grid a card is narrow on a wide screen).
   const tiered = !m.is_free && (!!m.offpeak_schedule || m.long_context_threshold != null)
   return (
-    <LayerCard className={m.is_free ? 'ring-2 ring-emerald-500/40' : undefined}>
+    <LayerCard className={m.is_free ? 'ring-2 ring-lumut/45' : undefined}>
       <LayerCard.Primary className="@container flex h-full flex-col gap-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
@@ -485,8 +485,8 @@ export function ModelList({ limit }: { limit?: number }) {
               onClick={() => setParam('free', freeOnly ? null : '1')}
               className={`inline-flex h-9 cursor-pointer items-center gap-1.5 rounded-lg px-3 text-sm font-semibold transition ${
                 freeOnly
-                  ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30'
-                  : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
+                  ? 'bg-kali text-white shadow-sm shadow-kali/30'
+                  : 'border border-lumut/40 bg-lumut/10 text-lumut hover:bg-lumut/15'
               }`}
             >
               <SparkleIcon weight="fill" />
@@ -502,8 +502,8 @@ export function ModelList({ limit }: { limit?: number }) {
         </div>
       )}
       {!limit && discounted > 0 && (
-        <div className="flex items-start gap-2.5 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-sm text-kumo-default">
-          <SealPercentIcon weight="fill" size={18} className="mt-px shrink-0 text-emerald-600 dark:text-emerald-400" />
+        <div className="flex items-start gap-2.5 rounded-lg border border-lumut/30 bg-lumut/5 px-4 py-3 text-sm text-kumo-default">
+          <SealPercentIcon weight="fill" size={18} className="mt-px shrink-0 text-lumut" />
           <span>{t('models.yourDiscountBanner', { n: discounted })}</span>
         </div>
       )}

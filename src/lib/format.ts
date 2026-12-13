@@ -90,7 +90,9 @@ export function formatFlatPrice(nano: number) {
 
 function perM(currency: Currency, nano: number) {
   const v = nano / NANO
-  if (currency === 'idr') return `${rupiah(v, Math.abs(v) < 1 ? 4 : 2)}/M`
+  // Nano units are milli-rupiah, so rupiah prices are often well below Rp 1 per
+  // million tokens; four decimals keeps a cheap model from reading as "Rp 0".
+  if (currency === 'idr') return `${rupiah(v, 4)}/M`
   const [int, dec = ''] = v.toFixed(4).replace(/0+$/, '').split('.')
   return `$${int}.${dec.padEnd(2, '0')}/M`
 }

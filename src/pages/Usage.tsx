@@ -1,4 +1,4 @@
-import { Button, ChartPalette, Empty, LayerCard, Loader, Pagination, Select, Tabs, Text, TimeseriesChart } from '@cloudflare/kumo'
+import { Button, Empty, LayerCard, Loader, Pagination, Select, Tabs, Text, TimeseriesChart } from '@cloudflare/kumo'
 import { ChartLineUpIcon, LightningIcon } from '@phosphor-icons/react'
 import { keepPreviousData, useQuery } from '@tanstack/react-query'
 import { useMemo, useState } from 'react'
@@ -8,7 +8,7 @@ import { PeriodFilter, TimezoneNote, usePeriod } from '../components/PeriodFilte
 import { getLocale, useI18n } from '../i18n'
 import { useTimezone } from '../lib/timezone'
 import { api, billingConfigQuery, type LogPage, type UsageFilters, type UsageLog, type UsageSummary } from '../lib/api'
-import { echarts } from '../lib/echarts'
+import { echarts, chartColor } from '../lib/echarts'
 import { RequestDetailDialog } from './RequestDetailDialog'
 import {
   cacheHitPercent,
@@ -216,7 +216,7 @@ function UsageChart({ summary }: { summary: UsageSummary }) {
   const hourly = summary.bucket === 'hour'
   // Buckets come back as local wall-clock time without an offset; parse as local.
   const ts = (bucket: string) => new Date(bucket).getTime()
-  const color = (i: number) => ChartPalette.categorical(i, isDark)
+  const color = (i: number) => chartColor(i, isDark)
 
   const data = useMemo(() => {
     const pts = summary.series
@@ -241,9 +241,9 @@ function UsageChart({ summary }: { summary: UsageSummary }) {
   const valueFormat = (v: number) => (metric === 'cost' ? formatChartMoney(v) : formatCompact(v))
 
   return (
-    <LayerCard className="min-w-0">
-      <LayerCard.Secondary className="flex flex-wrap items-center justify-between gap-2">
-        <span className="font-medium">{t('usage.chartTitle')}</span>
+    <LayerCard className="min-w-0 garis-tepi">
+      <LayerCard.Secondary className="flex flex-wrap items-center justify-between gap-2 rounded-t-[calc(var(--radius)-1.5px)] border-b border-kumo-hairline bg-kertas-2/70 px-4">
+        <span className="font-display text-[1.05rem] font-medium text-kali-dalam dark:text-kumo-strong">{t('usage.chartTitle')}</span>
         <Tabs
           size="sm"
           value={metric}
@@ -284,13 +284,19 @@ function UsageChart({ summary }: { summary: UsageSummary }) {
   )
 }
 
-/** Compact headline number with an optional caption below it. */
-function Metric({ label, value, sub }: { label: string; value: string; sub?: string }) {
+/** Headline number for one metric. The first tile is the deep-teal hero, like the reference dashboard. */
+function Metric({ label, value, sub, hero }: { label: string; value: string; sub?: string; hero?: boolean }) {
   return (
-    <div className="rounded-xl border border-kumo-hairline bg-kumo-base px-4 py-3">
-      <div className="text-xs text-kumo-subtle">{label}</div>
-      <div className="mt-1 font-mono text-2xl font-semibold text-kumo-strong">{value}</div>
-      {sub && <div className="mt-0.5 truncate text-xs text-kumo-subtle">{sub}</div>}
+    <div
+      className={
+        hero
+          ? 'flex flex-col gap-2 rounded-2xl bg-kumo-deep p-5 text-kumo-on-deep shadow-[4px_4px_0_0_var(--kunyit)]'
+          : 'flex flex-col gap-2 rounded-2xl border border-kumo-line bg-kumo-base p-5'
+      }
+    >
+      <div className={`text-sm ${hero ? 'text-kumo-on-deep/70' : 'text-kumo-subtle'}`}>{label}</div>
+      <div className={`angka font-display text-[1.9rem] font-medium leading-none ${hero ? 'text-kumo-on-deep' : 'text-kali-dalam dark:text-kumo-strong'}`}>{value}</div>
+      {sub && <div className={`truncate text-xs ${hero ? 'text-kumo-water-on-deep' : 'text-kumo-subtle'}`}>{sub}</div>}
     </div>
   )
 }
@@ -343,6 +349,7 @@ export default function Usage() {
           {/* Totals for the period. */}
           <div className="grid gap-3 sm:grid-cols-3">
             <Metric
+              hero
               label={t('usage.totalCost')}
               value={formatTotal(totals.cost_nano, s.estimated)}
               sub={[

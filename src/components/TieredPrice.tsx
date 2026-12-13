@@ -18,7 +18,7 @@ function OffpeakHours({ schedule }: { schedule: OffpeakSchedule }) {
         <span key={line} className="block font-mono">{line}</span>
       ))}
       <span className="flex items-center gap-1 pt-0.5">
-        <Icon weight="fill" className={off ? 'text-indigo-500' : 'text-amber-500'} />
+        <Icon weight="fill" className={off ? 'text-kali' : 'text-kunyit'} />
         {off ? t('peak.nowOffpeak') : t('peak.nowPeak')}
       </span>
     </span>

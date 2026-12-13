@@ -52,8 +52,8 @@ export function ModelPicker({ models, value, onChange, disabled, pill }: {
               onClick={() => setFreeOnly((v) => !v)}
               className={`inline-flex h-7 cursor-pointer items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold transition ${
                 freeOnly
-                  ? 'bg-linear-to-r from-emerald-500 to-teal-500 text-white shadow-sm shadow-emerald-500/30'
-                  : 'border border-emerald-500/40 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/15 dark:text-emerald-300'
+                  ? 'bg-kali text-white shadow-sm shadow-kali/30'
+                  : 'border border-lumut/40 bg-lumut/10 text-lumut hover:bg-lumut/15'
               }`}
             >
               <SparkleIcon weight="fill" />

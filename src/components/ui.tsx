@@ -11,47 +11,62 @@ type ButtonSize = ComponentProps<typeof Button>['size']
 export function Logo({ compact, responsive }: { compact?: boolean; responsive?: boolean }) {
   const { site_name, icon_url } = useBranding()
   return (
-    <span className="flex min-w-0 items-center gap-2 font-semibold tracking-tight text-kumo-strong">
+    <span className="flex min-w-0 items-center gap-2.5 text-kumo-strong">
       {icon_url ? (
-        <img src={icon_url} alt="" className="size-7 shrink-0 rounded-lg object-contain" />
+        <img src={icon_url} alt="" className="size-8 shrink-0 rounded-[0.65rem] object-contain" />
       ) : (
-        <svg viewBox="0 0 32 32" className="size-7 shrink-0" aria-hidden>
-          <rect width="32" height="32" rx="8" fill="#F6821F" />
-          <path d="M9 20.5c0-2.2 1.8-4 4-4h6a2.5 2.5 0 0 0 0-5h-7" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" fill="none" />
-          <circle cx="10" cy="11.5" r="2" fill="#fff" />
-          <circle cx="22" cy="20.5" r="2" fill="#fff" />
+        <svg viewBox="0 0 64 64" className="size-8 shrink-0" aria-hidden>
+          <rect width="64" height="64" rx="18" fill="var(--kali-dalam)" />
+          <path d="M21 33c11 0 13 15 25 15" fill="none" stroke="var(--arus)" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M21 33c11 0 13-16 25-16" fill="none" stroke="var(--kunyit)" strokeWidth="7.5" strokeLinecap="round" />
+          <path d="M21 15v34" stroke="var(--kertas)" strokeWidth="7.5" strokeLinecap="round" />
+          <circle cx="21" cy="33" r="2.4" fill="var(--kunyit)" />
         </svg>
       )}
-      {!compact && <span className={`truncate ${responsive ? 'hidden sm:inline' : ''}`}>{site_name}</span>}
+      {!compact && (
+        <span className={`truncate font-display text-[1.3rem] leading-none tracking-tight ${responsive ? 'hidden sm:inline' : ''}`}>
+          {site_name}
+        </span>
+      )}
     </span>
   )
 }
 
-export function PageHeader({ title, titleNote, description, actions }: {
+export function PageHeader({ title, titleNote, description, actions, eyebrow }: {
   title: string
   /** Small note beside the title, e.g. the time zone in use. */
   titleNote?: ReactNode
   description?: ReactNode
   actions?: ReactNode
+  /** Small mono line above the title, e.g. the section name. */
+  eyebrow?: ReactNode
 }) {
   return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
-      <div className="space-y-1">
+    <div className="mb-7 flex flex-wrap items-end justify-between gap-4">
+      <div className="min-w-0 space-y-1.5">
+        {eyebrow && (
+          <p className="flex items-center gap-2 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-kali">
+            <span className="h-px w-6 bg-kali" aria-hidden />
+            {eyebrow}
+          </p>
+        )}
         {/* No title when the section sits inside another page's tab. */}
         {title && (
-          <div className="flex flex-wrap items-baseline gap-x-2">
-            <Text variant="heading" size="lg" as="h1">{title}</Text>
+          <div className="flex flex-wrap items-baseline gap-x-2.5">
+            <h1 className="font-display text-[1.7rem] font-medium leading-tight text-kali-dalam dark:text-kumo-strong">
+              {title}
+            </h1>
             {titleNote}
           </div>
         )}
         {description && <Text variant="secondary">{description}</Text>}
       </div>
-      {actions && <div className="flex items-center gap-2">{actions}</div>}
+      {actions && <div className="flex flex-wrap items-center gap-2">{actions}</div>}
     </div>
   )
 }
 
-/** A titled card built on Kumo's LayerCard. */
+/** A titled card built on Kumo's LayerCard, with the site's paper-and-ink frame. */
 export function Panel({ title, actions, children, className, flush, footer }: {
   title?: ReactNode
   actions?: ReactNode
@@ -63,30 +78,15 @@ export function Panel({ title, actions, children, className, flush, footer }: {
   footer?: ReactNode
 }) {
   return (
-    <LayerCard className={className}>
+    <LayerCard className={`garis-tepi bg-kumo-base ${className ?? ''}`}>
       {(title || actions) && (
-        <LayerCard.Secondary className="flex min-h-10 items-center justify-between gap-2">
-          <span className="font-medium">{title}</span>
+        <LayerCard.Secondary className="flex min-h-11 items-center justify-between gap-2 rounded-t-[calc(var(--radius)-1.5px)] border-b border-kumo-hairline bg-kertas-2/70 px-4">
+          <span className="font-display text-[1.05rem] font-medium text-kali-dalam dark:text-kumo-strong">{title}</span>
           {actions}
         </LayerCard.Secondary>
       )}
-      <LayerCard.Primary className={flush ? 'overflow-x-auto p-0' : undefined}>{children}</LayerCard.Primary>
-      {footer && <LayerCard.Secondary>{footer}</LayerCard.Secondary>}
-    </LayerCard>
-  )
-}
-
-export function StatCard({ label, value, hint, icon }: { label: string; value: ReactNode; hint?: ReactNode; icon?: ReactNode }) {
-  return (
-    <LayerCard>
-      <LayerCard.Primary className="space-y-2">
-        <div className="flex items-center justify-between text-kumo-subtle">
-          <Text variant="secondary" size="sm">{label}</Text>
-          {icon}
-        </div>
-        <p className="font-mono text-2xl font-semibold text-kumo-strong">{value}</p>
-        {hint && <Text variant="secondary" size="xs">{hint}</Text>}
-      </LayerCard.Primary>
+      <LayerCard.Primary className={flush ? 'overflow-x-auto rounded-none p-0' : 'rounded-none p-4'}>{children}</LayerCard.Primary>
+      {footer && <LayerCard.Secondary className="border-t border-kumo-hairline bg-kertas-2/50">{footer}</LayerCard.Secondary>}
     </LayerCard>
   )
 }
@@ -135,10 +135,8 @@ export function useToast() {
 /** Kumo dialogs are fixed near the top with overflow hidden; cap the height so the body can scroll instead of being cut off. */
 export const DIALOG_FIT = 'flex max-h-[calc(100dvh-4rem)] flex-col p-0 sm:max-h-[calc(100dvh-8rem)]'
 
-/**
- * Dialog content with a fixed header and footer and a scrolling body. Pass
- * `onSubmit` to make the body and footer a form.
- */
+/** Dialog content with a fixed header and footer and a scrolling body. Pass
+ *  `onSubmit` to make the body and footer a form. */
 export function DialogShell({ title, children, footer, onSubmit }: {
   title: ReactNode
   children: ReactNode
@@ -149,13 +147,13 @@ export function DialogShell({ title, children, footer, onSubmit }: {
   const body = (
     <>
       <div className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 py-4 sm:px-6">{children}</div>
-      {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-kumo-hairline px-5 py-3 sm:px-6">{footer}</div>}
+      {footer && <div className="flex shrink-0 justify-end gap-2 border-t border-kumo-hairline px-5 py-3.5 sm:px-6">{footer}</div>}
     </>
   )
   return (
     <>
-      <div className="flex shrink-0 items-center justify-between gap-4 border-b border-kumo-hairline px-5 py-3 sm:px-6">
-        <Dialog.Title className="text-lg font-semibold">{title}</Dialog.Title>
+      <div className="flex shrink-0 items-center justify-between gap-4 border-b-2 border-kali-dalam/15 bg-kertas-2/60 px-5 py-3.5 sm:px-6 dark:border-kumo-line">
+        <Dialog.Title className="font-display text-xl font-medium text-kali-dalam dark:text-kumo-strong">{title}</Dialog.Title>
         <Dialog.Close render={(p) => <Button {...p} variant="ghost" shape="square" size="sm" icon={<XIcon />} aria-label={t('common.close')} />} />
       </div>
       {onSubmit ? <form onSubmit={onSubmit} className="flex min-h-0 flex-1 flex-col">{body}</form> : body}
@@ -197,9 +195,9 @@ export function ConfirmButton({ title, description, confirmLabel, onConfirm, chi
           )
         }
       />
-      <Dialog className="p-6" size="base">
+      <Dialog className="p-6">
         <div className="mb-3 flex items-start justify-between gap-4">
-          <Dialog.Title className="text-lg font-semibold">{title}</Dialog.Title>
+          <Dialog.Title className="font-display text-xl font-medium text-kali-dalam dark:text-kumo-strong">{title}</Dialog.Title>
           <Dialog.Close render={(p) => <Button {...p} variant="ghost" shape="square" size="sm" icon={<XIcon />} aria-label={t('common.close')} />} />
         </div>
         <Dialog.Description className="text-kumo-subtle">{description}</Dialog.Description>
