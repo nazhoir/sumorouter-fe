@@ -146,11 +146,73 @@ src/
   i18n/         id.ts (source of keys) and en.ts
 ```
 
+## Keeping this fork in sync with upstream
+
+Upstream is [`ariaseta/sumorouter-fe`](https://github.com/ariaseta/sumorouter-fe).
+Every KaliRouter change sits in commits **on top of** upstream `main`, so a
+normal merge keeps them and only brings the incoming files in:
+
+```powershell
+git remote add upstream https://github.com/ariaseta/sumorouter-fe.git   # once
+git fetch upstream
+git switch main
+git merge upstream/main
+```
+
+Rules that keep the rebrand from being overwritten:
+
+- **Merge, never rebase or reset.** `git pull --rebase`, `git rebase upstream/main`
+  and `git reset --hard upstream/main` drop the rebrand commits; a merge cannot.
+- **Never push this `main` to upstream.** Contributions leave from a separate
+  branch cut from `upstream/main` (see [Contributing](#contributing)).
+- **A conflict means both sides edited the same file.** Keep upstream's new logic
+  and re-apply the KaliRouter layer around it — the palette/token block in
+  `src/styles/theme.css`, `Logo`/`Maskot` in `src/components/ui.tsx`, the sign-in
+  panel in `src/components/Layout.tsx`, and the strings in `src/i18n/id.ts` +
+  `src/i18n/en.ts`. Never copy an old whole file over a new one.
+- After every sync run `npm run build`, deploy, then check `/login`,
+  `/quickstart` and `/payment/success` in a browser.
+- Confirm nothing is lost: `git log --oneline upstream/main..main` still lists the
+  rebrand commits, and `git status` is clean.
+
+Preview a sync without touching the working tree — exit code 0 means it applies
+cleanly, otherwise the conflicting files are listed:
+
+```powershell
+git fetch upstream
+git merge-tree --write-tree --name-only main upstream/main
+```
+
+Measured on this fork (upstream `23e7c7a`): the 12 files the rebrand added
+(`src/styles/theme.css`, `src/styles/fonts.css`, `src/pages/Payment.tsx`,
+`public/brand/maskot/*`) can never conflict with upstream, because upstream does
+not have them. The other 22 files are shared, so an upstream edit **in the same
+spot** opens a conflict — e.g. `src/index.css`, `src/components/ui.tsx`,
+`src/components/Layout.tsx`, `src/App.tsx`, `src/i18n/*.ts`, `README.md`,
+`package.json`. Those are resolved by keeping upstream's version and re-applying
+the KaliRouter lines, never by taking a whole old file.
+
+If a sync goes wrong, `git merge --abort` (while conflicts are open) or
+`git reset --hard ORIG_HEAD` (merge already committed) puts `main` back; if it was
+reset further, `git reflog` still finds the commits.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please run `npm run build` and
 `npm run lint` before opening a PR, and add every new UI string to both
 `src/i18n/id.ts` and `src/i18n/en.ts`.
+
+This fork carries the KaliRouter rebrand on `main`. Upstream changes go out from
+a branch cut from the original code, so the PR contains only that change:
+
+```powershell
+git switch -c fix/short-name upstream/main
+# edit only the fix, then
+git push -u origin fix/short-name
+```
+
+Open the PR from `nazhoir:fix/short-name` into `ariaseta:main`. Check it holds
+just that commit with `git log --oneline upstream/main..HEAD`.
 
 ## License
 
