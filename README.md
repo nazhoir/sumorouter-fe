@@ -43,11 +43,32 @@ environment settings (a `.env` file is never deployed):
 | Variable | Example | Used by |
 | --- | --- | --- |
 | `BACKEND_URL` | `https://api.example.com` | `npm run dev` proxies `/api` and `/v1` to it; `npm run build` writes it into the host's proxy rules (Netlify, Vercel); Cloudflare Pages Functions read it at runtime |
+| `VITE_API_URL` | `https://api.example.com` | Host shown in the copyable code samples (Quick Start, API Docs, Integrations). Empty uses the dashboard's own origin |
 
 No trailing slash. `API_URL`, the old name, still works for `npm run dev`.
 
 On the **backend**, set `PUBLIC_URL` and `CORS_ORIGIN` to the dashboard's URL
 (see [Deploying](#deploying)).
+
+### API host in the code samples
+
+Quick Start, API Docs and Integrations print a base URL. By default
+`VITE_API_URL` is **empty** and the samples use the dashboard's own origin (the
+branding `site_url`), so a fresh clone shows `https://app.example.com/v1`.
+
+Set it only when the AI API sits on a different host than the dashboard, e.g.
+`api.example.com` while the dashboard is `app.example.com`:
+
+```
+VITE_API_URL=https://api.example.com
+```
+
+It is inlined at build time — no runtime variable is read — so changing it means
+rebuilding and redeploying `dist`. **To go back to the built-in default:** remove
+the `VITE_API_URL` line from `.env` (or leave it empty), keep `BACKEND_URL`
+pointing at the backend, run `npm run build`, then deploy the new `dist`. The
+dashboard and its proxy are unaffected either way: this variable only changes
+the text of the copyable samples.
 
 ## Deploying
 
@@ -58,7 +79,7 @@ below do both; you only set `BACKEND_URL`.
 
 On the **backend**, set `PUBLIC_URL` and `CORS_ORIGIN` to the dashboard's URL
 (e.g. `https://app.example.com`): Google sign-in returns to `PUBLIC_URL`, and the
-code samples in the dashboard use it as the API base URL.
+code samples fall back to it as the API base URL when `VITE_API_URL` is empty.
 
 ### Netlify
 

@@ -4,12 +4,17 @@ import { useI18n } from '../i18n'
 import { useBranding } from '../lib/branding'
 
 /**
- * Where clients reach the AI API: the Site URL from branding (or this origin)
- * plus `/v1`. Anthropic clients such as Claude Code take the origin only.
+ * Where clients reach the AI API: `/v1` under the API host. The dashboard and
+ * the API sit on different hosts (app.* vs api.*), and branding's Site URL is
+ * the dashboard, so the API host comes from VITE_API_URL; without it we fall
+ * back to the dashboard's own origin, which Pages proxies to the backend.
+ * Anthropic clients such as Claude Code take the origin only.
  */
+const API_ORIGIN = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
 export function useApiBase() {
   const { site_url } = useBranding()
-  const origin = (site_url || window.location.origin).replace(/\/+$/, '')
+  const origin = API_ORIGIN || (site_url || window.location.origin).replace(/\/+$/, '')
   return { origin, base: `${origin}/v1` }
 }
 
