@@ -6,6 +6,7 @@ import { useAuth } from './lib/auth'
 import { BrandingHead } from './lib/branding'
 import { AcceptInvite, ForgotPassword, ResetPassword, VerifyEmail } from './pages/Account'
 import { AuthCallback, Login, Register } from './pages/Auth'
+import { PaymentCancel, PaymentSuccess } from './pages/Payment'
 
 // Every other page is its own chunk, loaded on first visit: a user never
 // downloads the pages or the chart library they don't open. The sign-in
@@ -63,6 +64,10 @@ export default function App() {
     <BrandingHead />
     <Routes>
       <Route index element={<RootRedirect />} />
+      {/* Public: the payment gateway lands the buyer here, signed in or not. */}
+      <Route path="payment/success" element={<PaymentSuccess />} />
+      <Route path="payment/succes" element={<Navigate to="/payment/success" replace />} />
+      <Route path="payment/cancel" element={<PaymentCancel />} />
       <Route element={<AuthLayout />}>
         <Route path="login" element={<GuestOnly><Login /></GuestOnly>} />
         <Route path="register" element={<GuestOnly><Register /></GuestOnly>} />

@@ -31,7 +31,7 @@ import { formatBalance, setCurrency } from '../lib/format'
 import { supportQuery } from '../lib/support'
 import { useColorMode } from '../lib/theme'
 import { Announcements } from './Announcements'
-import { Logo } from './ui'
+import { Logo, Maskot } from './ui'
 
 function ThemeToggle() {
   const { isDark, toggle } = useColorMode()
@@ -136,18 +136,17 @@ export function AuthLayout() {
   return (
     <div className="grid min-h-dvh bg-kumo-recessed lg:grid-cols-[1.05fr_1fr]">
       {/* Left panel: the river at dusk, like the KaliRouter sign-in page. */}
-      <aside className="relative hidden overflow-hidden bg-kumo-deep p-12 text-kumo-on-deep lg:flex lg:flex-col lg:justify-between">
+      <aside className="relative hidden overflow-hidden bg-kumo-deep p-12 text-kumo-on-deep lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:justify-between lg:self-start 2xl:p-16">
         <div className="latar-kontur-terang absolute inset-0" aria-hidden />
         <div className="relative">
-          <span className="[&_span:last-child]:text-kumo-on-deep">
-            <Logo />
-          </span>
+          <Logo terang />
         </div>
-        <div className="relative max-w-md space-y-5">
-          <p className="font-display text-[2.1rem] leading-[1.15] text-kumo-on-deep">
+        <div className="relative max-w-md space-y-5 xl:max-w-lg 2xl:max-w-xl">
+          <p className="font-display text-[clamp(2.1rem,0.9rem+1.7vw,3rem)] leading-[1.12] text-kumo-on-deep">
             Satu kunci untuk <em className="text-kumo-accent-on-deep">semua model</em>, satu tagihan yang mudah dibaca.
           </p>
           <p className="text-sm text-kumo-on-deep/60">API yang kompatibel dengan OpenAI, Anthropic dan setiap alat favoritmu.</p>
+          <Maskot pose="sapa" size={176} className="maskot-masuk" gelap />
         </div>
         <div className="relative flex items-center gap-2 text-xs text-kumo-on-deep/50">
           <span className="size-2 rounded-full bg-kumo-water-on-deep" aria-hidden />

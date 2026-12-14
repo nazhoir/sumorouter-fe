@@ -871,4 +871,12 @@ export const en: Messages = {
   'invoice.topupDetail': 'Credit added: {credit}',
   'invoice.packageItem': 'Token package: {name}',
   'invoice.footer': 'This invoice was generated electronically and is valid without a signature.',
+  'payment.successTitle': 'Payment received',
+  'payment.successBody': 'Thanks. The balance or package you paid for is now on this account. If it is not showing yet, reload the billing page in a moment.',
+  'payment.successPrimary': 'See balance and transactions',
+  'payment.successSecondary': 'Back to home',
+  'payment.cancelTitle': 'Payment not completed',
+  'payment.cancelBody': 'The transaction was cancelled, expired, or failed — nothing was charged. You can try again from the billing page.',
+  'payment.cancelPrimary': 'Try again',
+  'payment.cancelSecondary': 'See token packages',
 }

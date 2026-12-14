@@ -99,6 +99,10 @@
 @theme inline {
   --font-sans: var(--font-ui);
   --font-mono: var(--font-code);
+  /* Without a @theme key Tailwind never emits the `font-display` utility, and
+     every element that isn't an h1–h3 (logo wordmark, hero copy, big figures)
+     silently fell back to the body sans. */
+  --font-display: "Fraunces Variable", Georgia, serif;
 
   --color-kertas: var(--kertas);
   --color-kertas-2: var(--kertas-2);
@@ -321,21 +325,25 @@
   [data-sidebar="menu-button"]:hover {
     background: color-mix(in srgb, var(--kumo-primary) 7%, var(--kumo-surface));
   }
+  /* The active page takes the site's turmeric pill: ink on kunyit, an ink edge
+     and the hard offset shadow. Ink stays dark in both themes because the fill
+     stays light; a cream label would vanish into it. */
   [data-sidebar="menu-button"][data-active] {
-    background: color-mix(in srgb, var(--kumo-primary) 13%, var(--kumo-surface));
-    color: var(--kumo-primary-strong);
+    background: var(--kunyit) !important;
+    border: 1.5px solid var(--kali-dalam) !important;
+    color: #0b2e34 !important;
     font-weight: 600;
-    box-shadow: inset 3px 0 0 0 var(--kunyit);
+    box-shadow: 3px 3px 0 0 var(--kumo-shadow) !important;
+  }
+  [data-sidebar="menu-button"][data-active]:hover {
+    background: var(--kunyit);
   }
   [data-sidebar="menu-button"] svg {
     opacity: 0.62;
   }
   [data-sidebar="menu-button"][data-active] svg {
     opacity: 1;
-    color: var(--kumo-primary);
-  }
-  [data-mode="dark"] [data-sidebar="menu-button"][data-active] {
-    color: var(--kumo-dark-ink);
+    color: #0b2e34;
   }
 
   /* Tab pills take the rounded "sunken strip" treatment. */
@@ -346,6 +354,26 @@
   /* Cards get a soft paper edge instead of a flat hairline. */
   [data-kumo-component="Button"] {
     border-radius: 0.8rem;
+  }
+
+  /* Kumo hardcodes white text on primary/destructive buttons, while the fill
+     is the brand colour mixed 30% toward white — pale mint in dark mode, which
+     white disappears into. The selectors match the inline emphasis variables
+     Kumo sets on exactly those two variants; matching on the variables rather
+     than data-kumo-component also catches buttons rendered through Dialog.
+     Trigger, which carry data-kumo-component="Dialog" instead.
+     Primary goes back to the light theme's deep teal with a cream label (same
+     hue, so toggling the theme doesn't change what the button means); the pale
+     fill would otherwise be the brightest thing on a dark page. The hover
+     gradient uses --kumo-button-emphasis-bg, so that is set too. */
+  [data-mode="dark"] [style*="--kumo-button-emphasis-bg"]:not(.tombol-kunyit) {
+    color: #0b2e34 !important;
+  }
+  [data-mode="dark"] [style*="--color-kumo-brand"]:not(.tombol-kunyit) {
+    --kumo-button-emphasis-bg: #14626d !important;
+    --kumo-button-emphasis-gradient-start: #17707d !important;
+    --kumo-button-emphasis-gradient-end: #0c4f59 !important;
+    color: #f6f0e2 !important;
   }
 
   /* Dialog frames sit like a stamped sheet of paper. */
@@ -378,6 +406,90 @@
   .garis-tepi {
     border: 1.5px solid var(--kumo-shadow);
   }
+  /* The site's two pill buttons. `tombol-kunyit` is the filled one: ink on
+     turmeric with the hard offset shadow. It is also used on Kumo's `Button`,
+     so the fill comes from the emphasis variables Kumo paints the gradient
+     with, and the label is forced because Kumo's `!text-white` lives in the
+     utilities layer while this block comes earlier (important declarations win
+     for the earlier layer). The hard shadow replaces the ring, so focus is
+     drawn with an outline instead. */
+  .tombol-kunyit {
+    --kumo-button-emphasis-bg: #e39b2e !important;
+    --kumo-button-emphasis-gradient-start: #eab257 !important;
+    --kumo-button-emphasis-gradient-end: #e39b2e !important;
+    border-radius: 999px !important;
+    color: #0b2e34 !important;
+    box-shadow: 4px 4px 0 0 var(--kumo-shadow) !important;
+    transition: transform 120ms ease, box-shadow 120ms ease;
+  }
+  .tombol-kunyit:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 0 var(--kumo-shadow) !important;
+  }
+  .tombol-kunyit:active {
+    transform: translate(1px, 1px);
+    box-shadow: 1px 1px 0 0 var(--kumo-shadow) !important;
+  }
+  .tombol-kunyit:focus-visible {
+    outline: 2px solid var(--kali);
+    outline-offset: 2px;
+  }
+  /* The quiet one beside it: paper fill, ink edge, pill shape. */
+  .tombol-outline {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    min-height: 2.05rem;
+    padding: 0 1rem;
+    border: 1.5px solid var(--kali-dalam);
+    border-radius: 999px;
+    background: var(--kertas-2);
+    color: var(--tinta);
+    font-size: 0.85rem;
+    font-weight: 600;
+    line-height: 1;
+    white-space: nowrap;
+    transition: background-color 120ms ease;
+  }
+  .tombol-outline:hover {
+    background: color-mix(in srgb, var(--kunyit) 22%, var(--kertas-2));
+  }
+  /* Light/dark asset pair, two themes in one component. */
+  .hanya-gelap {
+    display: none;
+  }
+  [data-mode="dark"] .hanya-gelap {
+    display: inline-block;
+  }
+  [data-mode="dark"] .hanya-terang {
+    display: none;
+  }
+  /* Logomark: ink tile in the light theme, turmeric tile on dark pages. */  .tanda-logo {
+    --lm-bg: #0b2e34;
+    --lm-stem: #f4eee1;
+    --lm-atas: #e39b2e;
+    --lm-bawah: #6fc2c6;
+    --lm-titik: #e39b2e;
+  }
+  .tanda-logo-gelap,
+  [data-mode="dark"] .tanda-logo {
+    --lm-bg: #e39b2e;
+    --lm-stem: #0b2e34;
+    --lm-atas: #f4eee1;
+    --lm-bawah: #0e5b66;
+    --lm-titik: #f4eee1;
+  }
+  /* A full lime disc with a white tick glares on a dark page; a moss fill with
+     a lime tick says the same thing without the glare. */
+  .langkah-selesai {
+    background: var(--kumo-success);
+    color: #fff;
+  }
+  [data-mode="dark"] .langkah-selesai {
+    background: color-mix(in srgb, var(--kumo-success) 24%, var(--kumo-surface));
+    color: var(--kumo-success);
+  }
   .angka {
     font-variant-numeric: tabular-nums;
   }
@@ -399,6 +511,12 @@
   }
   .latar-kontur-terang {
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='80' viewBox='0 0 240 80'%3E%3Cpath d='M0 20c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12M0 52c30 0 30-12 60-12s30 12 60 12 30-12 60-12 30 12 60 12' fill='none' stroke='%236fc2c6' stroke-opacity='.16' stroke-width='1.4'/%3E%3C/svg%3E");
+  }
+
+  /* Kalu on the sign-in panel: shrinks on short laptop screens so he stays above the fold. */
+  .maskot-masuk {
+    width: clamp(104px, 20vh, 240px);
+    height: auto;
   }
 }
 

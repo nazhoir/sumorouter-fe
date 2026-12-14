@@ -198,7 +198,7 @@ function AuthForm({ mode }: { mode: 'login' | 'register' }) {
                   )}
                   {siteKey && <Turnstile siteKey={siteKey} onToken={setCaptcha} resetKey={captchaReset} />}
                   <ErrorBanner error={error} />
-                  <Button type="submit" variant="primary" loading={busy} disabled={!!siteKey && !captcha} className="w-full justify-center">
+                  <Button type="submit" variant="primary" loading={busy} disabled={!!siteKey && !captcha} className="tombol-kunyit w-full justify-center">
                     {t(isLogin ? 'auth.login' : 'auth.register')}
                   </Button>
                 </form>
@@ -209,14 +209,13 @@ function AuthForm({ mode }: { mode: 'login' | 'register' }) {
         </LayerCard.Primary>
       </LayerCard>
 
-      <div className="text-center">
-        <Text variant="secondary" size="sm">
-          {isLogin ? (
-            methods?.registration !== false && <>{t('auth.noAccount')} <Link href="/register">{t('auth.register')}</Link></>
-          ) : (
-            <>{t('auth.haveAccount')} <Link href="/login">{t('auth.login')}</Link></>
-          )}
-        </Text>
+      <div className="flex flex-wrap items-center justify-center gap-2.5">
+        <Text variant="secondary" size="sm">{isLogin ? t('auth.noAccount') : t('auth.haveAccount')}</Text>
+        {isLogin ? (
+          methods?.registration !== false && <Link href="/register" className="tombol-outline">{t('auth.register')}</Link>
+        ) : (
+          <Link href="/login" className="tombol-outline">{t('auth.login')}</Link>
+        )}
       </div>
     </div>
   )

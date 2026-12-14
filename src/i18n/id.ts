@@ -869,6 +869,14 @@ export const id = {
   'invoice.topupDetail': 'Saldo masuk: {credit}',
   'invoice.packageItem': 'Paket token: {name}',
   'invoice.footer': 'Invoice ini dibuat secara elektronik dan sah tanpa tanda tangan.',
+  'payment.successTitle': 'Pembayaran diterima',
+  'payment.successBody': 'Terima kasih. Saldo atau paket yang kamu bayar sudah masuk ke akun ini. Kalau belum terlihat, muat ulang halaman tagihan sebentar lagi.',
+  'payment.successPrimary': 'Lihat saldo dan transaksi',
+  'payment.successSecondary': 'Kembali ke beranda',
+  'payment.cancelTitle': 'Pembayaran belum selesai',
+  'payment.cancelBody': 'Transaksi dibatalkan, kedaluwarsa, atau gagal — tidak ada dana yang terpotong. Kamu bisa mencoba lagi dari halaman tagihan.',
+  'payment.cancelPrimary': 'Coba lagi',
+  'payment.cancelSecondary': 'Lihat paket token',
 }
 
 export type Messages = Record<keyof typeof id, string>

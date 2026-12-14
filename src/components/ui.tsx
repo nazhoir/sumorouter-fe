@@ -7,28 +7,41 @@ import { useBranding } from '../lib/branding'
 type ButtonVariant = ComponentProps<typeof Button>['variant']
 type ButtonSize = ComponentProps<typeof Button>['size']
 
-/** Site logo: the uploaded icon (Settings → General) or the built-in mark, plus the site name. `responsive` hides the name on small screens. */
-export function Logo({ compact, responsive }: { compact?: boolean; responsive?: boolean }) {
-  const { site_name, icon_url } = useBranding()
+/** Site logo: the site name in the brand's two-tone logotype plus the theme-aware mark. `responsive` hides the name on small screens. `terang` is for panels that stay dark in both themes. */
+export function Logo({ compact, responsive, terang }: { compact?: boolean; responsive?: boolean; terang?: boolean }) {
+  const { site_name } = useBranding()
+  // "Kali" upright + "Router" italic in the accent colour, like the site's logotype.
+  const split = site_name.match(/^(Kali)(.+)$/)
   return (
     <span className="flex min-w-0 items-center gap-2.5 text-kumo-strong">
-      {icon_url ? (
-        <img src={icon_url} alt="" className="size-8 shrink-0 rounded-[0.65rem] object-contain" />
-      ) : (
-        <svg viewBox="0 0 64 64" className="size-8 shrink-0" aria-hidden>
-          <rect width="64" height="64" rx="18" fill="var(--kali-dalam)" />
-          <path d="M21 33c11 0 13 15 25 15" fill="none" stroke="var(--arus)" strokeWidth="7.5" strokeLinecap="round" />
-          <path d="M21 33c11 0 13-16 25-16" fill="none" stroke="var(--kunyit)" strokeWidth="7.5" strokeLinecap="round" />
-          <path d="M21 15v34" stroke="var(--kertas)" strokeWidth="7.5" strokeLinecap="round" />
-          <circle cx="21" cy="33" r="2.4" fill="var(--kunyit)" />
-        </svg>
-      )}
+      {/* Drawn inline, not the uploaded icon: only the SVG follows the theme
+          (ink tile in light, turmeric tile on dark). */}
+      <svg viewBox="0 0 64 64" className={`tanda-logo size-8 shrink-0 ${terang ? 'tanda-logo-gelap' : ''}`} aria-hidden>
+        <rect width="64" height="64" rx="18" fill="var(--lm-bg)" />
+        <path d="M21 33c11 0 13 15 25 15" fill="none" stroke="var(--lm-bawah)" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M21 33c11 0 13-16 25-16" fill="none" stroke="var(--lm-atas)" strokeWidth="7.5" strokeLinecap="round" />
+        <path d="M21 15v34" stroke="var(--lm-stem)" strokeWidth="7.5" strokeLinecap="round" />
+        <circle cx="21" cy="33" r="2.4" fill="var(--lm-titik)" />
+      </svg>
       {!compact && (
-        <span className={`truncate font-display text-[1.3rem] leading-none tracking-tight ${responsive ? 'hidden sm:inline' : ''}`}>
-          {site_name}
+        <span className={`truncate font-display text-[1.4rem] leading-none tracking-[-0.02em] ${responsive ? 'hidden sm:inline' : ''} ${terang ? 'text-kumo-on-deep' : 'text-kali-dalam'}`}>
+          <span className="font-[620]">{split ? split[1] : site_name}</span>
+          {split && <span className={`font-[520] italic ${terang ? 'text-arus' : 'text-kali'}`}>{split[2]}</span>}
         </span>
       )}
     </span>
+  )
+}
+
+/** Kalu, the KaliRouter mascot. Both drawings ship and the theme picks one; `gelap` pins the dark drawing for panels that stay dark in both themes. */
+export function Maskot({ pose, size = 96, className, gelap }: { pose: 'sapa' | 'memuat' | 'berhasil' | '404'; size?: number; className?: string; gelap?: boolean }) {
+  const base = `/brand/maskot/kalu-${pose}`
+  if (gelap) return <img src={`${base}-gelap.svg`} alt="Kalu, maskot KaliRouter" width={size} height={size} className={className} />
+  return (
+    <>
+      <img src={`${base}.svg`} alt="Kalu, maskot KaliRouter" width={size} height={size} className={`hanya-terang ${className ?? ''}`} />
+      <img src={`${base}-gelap.svg`} alt="" aria-hidden width={size} height={size} className={`hanya-gelap ${className ?? ''}`} />
+    </>
   )
 }
 

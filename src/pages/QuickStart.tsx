@@ -18,7 +18,7 @@ import { useQuery } from '@tanstack/react-query'
 import { useState, type ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 import { CodeSample, useApiBase } from '../components/CodeSample'
-import { PageHeader } from '../components/ui'
+import { Maskot, PageHeader } from '../components/ui'
 import { useI18n, type MessageKey } from '../i18n'
 import { api, billingConfigQuery, type KeyPage, type LogPage } from '../lib/api'
 import { useAuth } from '../lib/auth'
@@ -137,7 +137,7 @@ function Step({ n, done, title, desc, action, children, last }: {
       {!last && <span className="absolute top-9 bottom-0 left-[15px] w-px bg-kumo-hairline" aria-hidden />}
       <span
         className={`relative z-[1] grid size-8 shrink-0 place-items-center rounded-full text-sm font-semibold ${
-          done ? 'bg-kumo-success text-white' : 'border border-kumo-line bg-kumo-base text-kumo-strong'
+          done ? 'langkah-selesai' : 'border border-kumo-line bg-kumo-base text-kumo-strong'
         }`}
       >
         {done ? <CheckIcon weight="bold" /> : n}
@@ -207,6 +207,7 @@ export default function QuickStart() {
       <PageHeader
         title={me?.name ? t('qs.greeting', { name: me.name.split(' ')[0] }) : t('nav.quickstart')}
         description={t('qs.subtitle')}
+        actions={<div className="hidden sm:block"><Maskot pose="sapa" size={112} /></div>}
       />
 
       {/* Progress through the three setup steps. */}
